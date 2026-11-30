@@ -67,3 +67,11 @@ Use Node.js **20.19 or newer** and a running Redis instance. Create a GitHub App
 **Aryan Sandilya** · [GitHub](https://github.com/aryan45sandilya)
 
 See [Authors](AUTHORS.md), [Contributors](CONTRIBUTORS.md), and the [contribution guide](CONTRIBUTING.md).
+
+## Review revision checks
+
+The worker checks the queued head revision before fetching a diff, verifies the
+head and base again after fetching it, and checks both before posting. Superseded
+jobs return without posting a review or sending a summary email. A failed email
+does not fail an already posted review. Run `npm run test:worker` to verify these
+paths with mocked GitHub, provider and email services.

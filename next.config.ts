@@ -10,6 +10,8 @@ const SECURITY_HEADERS = [
 ];
 
 const nextConfig: NextConfig = {
+  outputFileTracingRoot: __dirname,
+  turbopack: { root: __dirname },
   // standalone output is for Railway/Docker self-hosting.
   // Vercel uses its own output pipeline — standalone breaks it.
   output: process.env.VERCEL ? undefined : 'standalone',

@@ -11,7 +11,8 @@
     "worker": "node --env-file=.env.local --import=tsx worker/index.ts",
     "worker:dev": "node --env-file=.env.local --watch --import=tsx worker/index.ts",
     "setup": "tsx scripts/setup.ts",
-    "setup:oauth": "node --import=tsx scripts/setup-oauth.ts"
+    "setup:oauth": "node --import=tsx scripts/setup-oauth.ts",
+    "test:worker": "node --test tests/review.test.cjs"
   },
   "dependencies": {
     "@octokit/auth-app": "^8.3.0",
