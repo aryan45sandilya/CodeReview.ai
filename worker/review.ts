@@ -10,9 +10,19 @@ export async function processReview(job: Job) {
 
   try {
     const octokit = await getInstallationOctokit(installationId);
+    const { data: before } = await octokit.rest.pulls.get({ owner, repo, pull_number: prNumber });
+    if (before.head.sha !== headSha) return { skipped: 'superseded' };
     const { files, skippedFiles } = await fetchDiff(octokit, owner, repo, prNumber);
+    const { data: after } = await octokit.rest.pulls.get({ owner, repo, pull_number: prNumber });
+    if (after.head.sha !== headSha || after.base.sha !== before.base.sha) {
+      return { skipped: 'revision-changed' };
+    }
     const result = await reviewDiff(files, skippedFiles, { owner, repo, prNumber, prTitle });
 
+    const { data: current } = await octokit.rest.pulls.get({ owner, repo, pull_number: prNumber });
+    if (current.head.sha !== headSha || current.base.sha !== before.base.sha) {
+      return { skipped: 'revision-changed' };
+    }
     await postReview(octokit, owner, repo, prNumber, headSha, result, files, skippedFiles);
 
     // Email is a side-channel notification — failure must not invalidate an already-posted review
