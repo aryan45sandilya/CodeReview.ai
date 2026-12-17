@@ -75,3 +75,7 @@ head and base again after fetching it, and checks both before posting. Supersede
 jobs return without posting a review or sending a summary email. A failed email
 does not fail an already posted review. Run `npm run test:worker` to verify these
 paths with mocked GitHub, provider and email services.
+
+## Walkthrough and local checks
+
+The worker guide explains why it verifies the pull request revision before posting. See the [code walkthrough](docs/review-revisions.md) and [local verification guide](docs/review-revisions-checks.md).
